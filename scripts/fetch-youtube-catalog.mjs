@@ -110,12 +110,15 @@ const CATEGORY_RULES = [
 const FINANCIAL_SERVICES_SEARCH_QUERIES = ['credit union', 'financial services'];
 const GUARANTEED_CATEGORY_NAME = 'Financial Services';
 
-// Videos that are financial-services talks but don't say so in the title
-// (so no title rule above would ever catch them), confirmed by Shawn
-// directly. Keyed by video ID -> extra categories to force-add.
+// Videos that belong in a row their title doesn't signal (so no title rule
+// above would ever catch them), placed there by Shawn directly. Keyed by
+// video ID -> extra categories to force-add.
 const MANUAL_CATEGORY_OVERRIDES = {
   '0qdGJTo0rNc': [GUARANTEED_CATEGORY_NAME], // Why the Future is Always Human
   'ut6EGDVMG6o': [GUARANTEED_CATEGORY_NAME], // AI Will REIMAGINE Everything in 2025
+  // Nordic Business Forum keynote (Nov 2026). Rows list newest first, so it
+  // leads the Agentic AI row until a newer video lands there.
+  'g7qqlCYUgtQ': ['Agentic AI & AI Agents'], // THE MOST IMPORTANT YEAR OF YOUR CAREER
 };
 
 if (!API_KEY) {
