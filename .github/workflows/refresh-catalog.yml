@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Lets the last step re-enable this workflow (see below).
+      actions: write
     steps:
       - uses: actions/checkout@v4
 
@@ -37,3 +39,14 @@ jobs:
             git commit -m "Refresh video catalog"
             git push
           fi
+
+      # GitHub switches off scheduled workflows in public repos after 60 days
+      # with no repo activity. This job only commits when the catalog changes,
+      # so a quiet stretch without new long-form uploads stopped it once
+      # (Oct 2026). Re-enabling it through the API restarts that 60-day clock
+      # without adding commits. Runs even if the fetch above failed.
+      - name: Keep the daily schedule from being auto-disabled
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-catalog.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
